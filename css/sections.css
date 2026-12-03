@@ -130,7 +130,7 @@
 
 .metrics-row {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(10, 1fr);
   gap: 1px;
   margin-top: 54px;
   background: var(--line);
@@ -946,4 +946,87 @@
   color: var(--muted);
   font-size: 11.5px;
   line-height: 1.75;
+}
+
+/* ---------- 主题墙收口说明 ---------- */
+
+.theme-card--note {
+  background:
+    radial-gradient(420px 220px at 85% 0%, rgba(255, 90, 43, 0.08), transparent 70%),
+    #0a0c0d;
+}
+
+.theme-note {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 20px 20px;
+}
+
+.theme-note .theme-num {
+  position: static;
+  width: fit-content;
+  padding: 0;
+  color: var(--accent);
+  background: none;
+  border: 0;
+}
+
+.theme-note h3 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.03;
+  letter-spacing: 0.01em;
+}
+
+.theme-note h3 em {
+  color: var(--mint);
+  font-style: normal;
+}
+
+.theme-note p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.theme-note-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: auto 0 0;
+  padding: 0;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  list-style: none;
+}
+
+.theme-note-list li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+
+.theme-note-list li::before {
+  color: var(--accent);
+  content: "/";
+}
+
+.theme-note-link {
+  color: var(--text-soft);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+}
+
+.theme-note-link:hover {
+  color: var(--text);
 }

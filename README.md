@@ -1,6 +1,6 @@
 # Moto Dash · 项目介绍页
 
-Moto Dash 的独立静态介绍站：产品说明、16 套主题预览、功能演示、APK 下载与作者支持。
+Moto Dash 的独立静态介绍站：产品说明、19 套主题预览、功能演示、APK 下载与作者支持。
 
 纯 HTML / CSS / 原生 JavaScript，无构建步骤、无外部 CDN、无追踪。整目录就是发布产物。
 
@@ -41,11 +41,12 @@ http://localhost:4173/?static=1
 │   ├── features.css    特色功能 Bento 与交互演示
 │   └── responsive.css  响应式收口
 ├── js/
-│   └── main.js         导航、滚动进度、筛选、灯箱翻页、演示、下载占位
+│   └── main.js         导航、滚动进度、筛选、灯箱翻页、提示音试听、入场轮播、下载占位
 └── assets/
-    ├── previews/       16 套正式主题横屏预览（webp）
+    ├── previews/       19 套正式主题横屏预览（webp）
     ├── portraits/      横竖屏与日夜对比截图（webp）
-    ├── features/       冷车红区截图（webp）
+    ├── features/       冷车红区与冷启动入场关键帧（webp）
+    ├── audio/          提示音试听样本（mp3）
     ├── support/        抖音主页码、微信赞赏码（webp）
     ├── brand/          图标、OG 分享图
     └── fonts/          Barlow Condensed + IBM Plex Mono
@@ -94,7 +95,7 @@ https://github.com/baagee/moto-dash-app-pages/releases/latest/download/moto-dash
 
 1. 在应用仓库构建 `arm64-v8a` release APK。
 2. 打开本仓库的 **Releases → Draft a new release**。
-3. Tag 使用版本号，例如 `v0.1.3-51`。
+3. Tag 使用版本号，例如 `v0.1.3-78`。
 4. 上传 APK，资源文件名必须是 `moto-dash.apk`。
 5. 发布后，上面的 latest 链接自动指向这个版本。
 6. 同步更新 `index.html` 下载卡里的版本号、build 与大小。
@@ -104,10 +105,10 @@ https://github.com/baagee/moto-dash-app-pages/releases/latest/download/moto-dash
 如果安装了 `gh`，也可以命令行发布：
 
 ```bash
-gh release create v0.1.3-51 \
+gh release create v0.1.3-78 \
   /path/to/moto-dash.apk#moto-dash.apk \
   --repo baagee/moto-dash-app-pages \
-  --title "Moto Dash v0.1.3 (51)" \
+  --title "Moto Dash v0.1.3 (78)" \
   --notes "更新说明"
 ```
 

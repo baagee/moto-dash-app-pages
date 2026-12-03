@@ -389,6 +389,99 @@
     render(Number(range.value));
   }
 
+  /* ---------- 主题提示音试听 ---------- */
+
+  const cueButtons = $$(".cue-row");
+  let cueAudio = null;
+  let cueActive = null;
+
+  const stopCue = () => {
+    if (cueAudio) {
+      cueAudio.pause();
+      cueAudio.currentTime = 0;
+    }
+    cueAudio = null;
+    if (cueActive) cueActive.classList.remove("is-playing");
+    cueActive = null;
+  };
+
+  cueButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const src = button.dataset.cue;
+      if (!src) return;
+      if (cueActive === button) {
+        stopCue();
+        return;
+      }
+
+      stopCue();
+      cueAudio = new Audio(src);
+      cueActive = button;
+      button.classList.add("is-playing");
+      cueAudio.addEventListener("ended", () => {
+        if (cueActive === button) stopCue();
+      });
+      cueAudio.addEventListener("error", () => {
+        if (cueActive === button) stopCue();
+      });
+      cueAudio.play().catch(() => {
+        if (cueActive === button) stopCue();
+      });
+    });
+  });
+
+  /* ---------- 冷启动入场三帧轮播 ---------- */
+
+  const entryDemo = $("#entryDemo");
+  if (entryDemo) {
+    const frames = $$(".entry-frame", entryDemo);
+    const timeline = $$(".entry-timeline i", entryDemo);
+    let entryTimer = 0;
+    let entryIndex = frames.length - 1;
+
+    const showEntryFrame = (index) => {
+      entryIndex = index;
+      frames.forEach((frame, itemIndex) => {
+        frame.classList.toggle("is-active", itemIndex === index);
+      });
+      timeline.forEach((bar, itemIndex) => {
+        bar.classList.toggle("is-on", itemIndex === index);
+      });
+    };
+
+    const stopEntry = () => {
+      window.clearInterval(entryTimer);
+      entryTimer = 0;
+    };
+
+    const startEntry = () => {
+      if (entryTimer) return;
+      entryTimer = window.setInterval(() => {
+        showEntryFrame((entryIndex + 1) % frames.length);
+      }, 1800);
+    };
+
+    showEntryFrame(entryIndex);
+
+    if (!reducedMotion && !staticPreview && frames.length > 1) {
+      showEntryFrame(0);
+      if ("IntersectionObserver" in window) {
+        const entryObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) startEntry();
+              else stopEntry();
+            });
+          },
+          { threshold: 0.15 }
+        );
+        entryObserver.observe(entryDemo);
+      } else {
+        startEntry();
+      }
+    }
+  }
+
   /* ---------- 下载 ---------- */
 
   const toast = $("#toast");

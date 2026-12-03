@@ -75,7 +75,11 @@
   .feature-card--warmup,
   .feature-card--nav,
   .feature-card--gear,
-  .feature-card--daynight {
+  .feature-card--daynight,
+  .feature-card--audio,
+  .feature-card--personal,
+  .feature-card--entry,
+  .feature-card--drive {
     grid-column: span 12;
   }
 
@@ -197,8 +201,16 @@
   }
 
   .feature-card--gear,
-  .feature-card--daynight {
+  .feature-card--daynight,
+  .feature-card--audio,
+  .feature-card--personal,
+  .feature-card--entry,
+  .feature-card--drive {
     grid-column: span 12;
+  }
+
+  .personal-demos {
+    grid-template-columns: 1fr;
   }
 
   .compare {

@@ -32,6 +32,22 @@
   grid-column: span 6;
 }
 
+.feature-card--audio {
+  grid-column: span 5;
+}
+
+.feature-card--personal {
+  grid-column: span 7;
+}
+
+.feature-card--entry {
+  grid-column: span 7;
+}
+
+.feature-card--drive {
+  grid-column: span 5;
+}
+
 .feature-card__eyebrow {
   display: flex;
   flex-wrap: wrap;
@@ -600,4 +616,302 @@
     padding-top: 18px;
     margin-top: 0;
   }
+}
+
+/* ---------- 主题提示音 ---------- */
+
+.cue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 2px 0 0;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.cue-row {
+  display: grid;
+  grid-template-columns: 24px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 12px;
+  color: inherit;
+  text-align: left;
+  background: #0a0c0d;
+  border: 0;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.cue-row:hover,
+.cue-row:focus-visible {
+  background: var(--surface);
+}
+
+.cue-row.is-playing {
+  background: rgba(255, 90, 43, 0.07);
+}
+
+.cue-play {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  transition: border-color 160ms ease;
+}
+
+.cue-play::before {
+  width: 0;
+  height: 0;
+  content: "";
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid var(--mint);
+  transform: translateX(1px);
+}
+
+.cue-row.is-playing .cue-play {
+  border-color: rgba(255, 90, 43, 0.5);
+}
+
+.cue-row.is-playing .cue-play::before {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  background: var(--accent);
+  transform: none;
+}
+
+.cue-row b {
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.cue-row small {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.12em;
+}
+
+.feature-card .cue-hint {
+  max-width: none;
+  margin: 10px 0 0;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 自定义壁纸 / 人物包 ---------- */
+
+.personal-demos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 2px 0 16px;
+}
+
+.personal-shot {
+  margin: 0;
+}
+
+.personal-img {
+  position: relative;
+  overflow: hidden;
+  background: #0a0c0d;
+  border: 1px solid var(--line);
+}
+
+.personal-img img {
+  width: 100%;
+  aspect-ratio: 844 / 390;
+  object-fit: cover;
+  transition: transform 420ms ease;
+}
+
+.personal-shot:hover .personal-img img {
+  transform: scale(1.025);
+}
+
+.personal-badge {
+  position: absolute;
+  bottom: 9px;
+  left: 9px;
+  padding: 3px 7px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+  background: rgba(0, 0, 0, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.personal-shot figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  justify-content: space-between;
+  margin-top: 7px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.03em;
+}
+
+.personal-shot figcaption b {
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+/* ---------- 冷启动入场动画 ---------- */
+
+.entry-demo {
+  position: relative;
+  aspect-ratio: 844 / 390;
+  overflow: hidden;
+  margin: 2px 0 10px;
+  background: #03090a;
+  border: 1px solid rgba(95, 227, 200, 0.22);
+}
+
+.entry-frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 420ms ease;
+}
+
+.entry-frame.is-active {
+  opacity: 1;
+}
+
+.entry-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.entry-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 8px;
+  color: var(--mint);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.1em;
+  background: rgba(3, 9, 10, 0.78);
+  border: 1px solid rgba(95, 227, 200, 0.28);
+}
+
+.entry-timeline {
+  position: absolute;
+  right: 10px;
+  bottom: 9px;
+  left: 10px;
+  z-index: 2;
+  display: flex;
+  gap: 5px;
+}
+
+.entry-timeline i {
+  flex: 1;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.16);
+  transition: background 200ms ease;
+}
+
+.entry-timeline i.is-on {
+  background: var(--mint);
+}
+
+.entry-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 车辆档案 / 车速标定 ---------- */
+
+.drive-mock {
+  padding: 14px;
+  margin: 2px 0 10px;
+  background: #0a0c0d;
+  border: 1px solid var(--line);
+}
+
+.drive-toggle {
+  display: flex;
+  gap: 1px;
+  width: max-content;
+  margin-bottom: 8px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.drive-toggle span {
+  padding: 5px 16px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  background: #0a0c0d;
+}
+
+.drive-toggle .is-on {
+  color: #061014;
+  background: var(--mint);
+}
+
+.drive-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.drive-row span {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.drive-row b {
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.drive-row em {
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-style: normal;
+  letter-spacing: 0.03em;
+  text-align: right;
+}
+
+.feature-card .drive-note {
+  max-width: none;
+  margin: 0 0 16px;
+  color: var(--faint);
+  font-size: 11.5px;
+  line-height: 1.7;
 }
